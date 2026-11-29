@@ -183,7 +183,9 @@ MPI.Initialized() || MPI.Init()
         u = PETSc.PetscVec(petsclib, PetscScalar[1])
         PETSc.solve!(u, snes; check = false)
         @test PETSc.iteration_number(snes) == 2
-        @test PETSc.converged_reason(snes) == LibPETSc.SNES_DIVERGED_MAX_IT
+        reason = PETSc.converged_reason(snes)
+        @test reason isa PETSc.SNESConvergedReason
+        @test reason == PETSc.SNES_DIVERGED_MAX_IT
 
         foreach(PETSc.destroy!, (snes, u, J, r, ksp, x, b, A))
     end

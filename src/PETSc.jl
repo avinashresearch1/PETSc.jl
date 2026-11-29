@@ -62,6 +62,8 @@ const _doc_external = doc_external
 
 include("LibPETSc.jl")
 using .LibPETSc
+import .LibPETSc: SNESConvergedReason, SNES_CONVERGED_FNORM_RELATIVE,
+    SNES_DIVERGED_MAX_IT, SNES_DIVERGED_FUNCTION_COUNT
 
 # Only types, construction entry points and `petsclibs` are exported (§13); every
 # verb and accessor stays qualified. The v0.4 list exported twelve functions and

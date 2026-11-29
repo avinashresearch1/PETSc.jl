@@ -597,8 +597,14 @@ function_norm(snes::AbstractSNES{PetscLib}) where {PetscLib} =
 """
     converged_reason(snes::AbstractSNES)
 
-Why the last [`solve!`](@ref) stopped, as a `LibPETSc.SNESConvergedReason`:
-positive when it converged, negative when it diverged.
+Return the `PETSc.SNESConvergedReason` for the SNES. Positive values indicate
+convergence according to PETSc, negative values indicate divergence, and zero
+means the solver is still iterating or has yet to solve.
+
+`PETSc.SNES_CONVERGED_FNORM_RELATIVE` indicates that the residual norm met the
+relative tolerance. `PETSc.SNES_DIVERGED_MAX_IT` and
+`PETSc.SNES_DIVERGED_FUNCTION_COUNT` indicate exhausted iteration and function
+evaluation budgets, respectively.
 
 # External Links
 $(doc_external("SNES/SNESGetConvergedReason"))

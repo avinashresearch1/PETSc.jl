@@ -95,6 +95,12 @@ PETSc.ksp(snes)                  # the linear solver, borrowed
 PETSc.destroy!(snes)
 ```
 
+The [`PETSc.converged_reason`](@ref) accessor returns a `PETSc.SNESConvergedReason`.
+For example, compare it with `PETSc.SNES_CONVERGED_FNORM_RELATIVE` for relative
+residual convergence, `PETSc.SNES_DIVERGED_MAX_IT` for an exhausted iteration
+budget, or `PETSc.SNES_DIVERGED_FUNCTION_COUNT` for an exhausted function evaluation
+budget.
+
 An iterate the residual cannot be evaluated at (a negative density, say) is reported from inside the residual with `PETSc.set_function_domain_error!(snes)`. A few solvers then cut the step; the others stop and `converged_reason` says `SNES_DIVERGED_FUNCTION_DOMAIN`. Throwing instead stops the solve, and `solve!` rethrows the exception.
 
 ## Common Solver Options
